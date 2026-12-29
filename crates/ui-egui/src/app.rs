@@ -70,6 +70,7 @@ impl FilmcraftApp {
             #[cfg(not(target_arch = "wasm32"))]
             file_panels: None,
             menu_bar: Default::default(),
+            single_menu_bar: Default::default(),
             native_menu: None,
             intake: None,
             os_requests: None,

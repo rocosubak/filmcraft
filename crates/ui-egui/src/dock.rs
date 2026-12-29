@@ -181,8 +181,8 @@ pub fn display_name(name: &str) -> &str {
     filmcraft_engine::shortcuts::panel_label(name)
 }
 
-pub const WORKSPACES: [&str; 11] =
-    ["Editing", "Assembly", "Color", "Effects", "Audio", "Captions and Graphics", "Lined Script", "Vertical", "Learning", "Review", "All Panels"];
+pub const WORKSPACES: [&str; 12] =
+    ["Editing", "Assembly", "Color", "Effects", "Audio", "Captions and Graphics", "Lined Script", "Vertical", "Quick Edit", "Learning", "Review", "All Panels"];
 
 /// The user's workspaces file, beside `preferences.json` in the data directory.
 pub const WORKSPACES_FILE: &str = "workspaces.json";
@@ -897,6 +897,18 @@ fn workspace_root(name: &str) -> Node<PanelKind> {
                 bottom_editing(),
             ),
             tabs(&[Program], 0),
+        ),
+        // Quick Edit: one monitor in the middle with media and effects to its left and the selected
+        // clip's settings to its right, over a timeline that spans the whole window, as in
+        // single-monitor, timeline-first editors.
+        "Quick Edit" => vsplit(
+            Ratio(0.58),
+            hsplit(
+                Ratio(0.25),
+                tabs(&[Project, MediaBrowser, Effects, EssentialGraphics, Libraries], 0),
+                hsplit(Ratio(0.7), tabs(&[Program], 0), tabs(&[Properties, EffectControls, LumetriColor, EssentialSound], 0)),
+            ),
+            bottom_editing(),
         ),
         "All Panels" => vsplit(
             Ratio(0.5),

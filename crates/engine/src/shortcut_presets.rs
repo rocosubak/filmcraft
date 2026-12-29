@@ -482,3 +482,35 @@ pub const AVID: &[Entry] = &[
     ("view.zoomOut", "Cmd+[", ""),
     ("markers.add", "F5", ""),
 ];
+
+/// Keys for editors coming from single-monitor, timeline-first apps: Cmd+B splits at the playhead,
+/// Q and W trim the clip under it to the playhead, Delete and Backspace remove a clip and close the
+/// gap, and the arrows step frames and edits.
+pub const QUICK_EDIT: &[Entry] = &[
+    ("edit.rippleDelete", "Delete", "Timeline"),
+    ("edit.rippleDelete", "Backspace", "Timeline"),
+    ("view.zoomIn", "Cmd+=", "Timeline"),
+    ("view.zoomOut", "Cmd+-", "Timeline"),
+    ("playback.toggle", "Space", ""),
+    ("sequence.addEdit", "Cmd+B", ""),
+    ("trim.ripplePrevious", "Q", ""),
+    ("trim.rippleNext", "W", ""),
+    ("tool.selection", "A", ""),
+    ("tool.razor", "B", ""),
+    ("sequence.addEditAllTracks", "Cmd+Shift+B", ""),
+    ("clip.enable", "V", ""),
+    ("markers.add", "M", ""),
+    ("sequence.snap", "N", ""),
+    ("view.zoomToSequence", "Shift+Z", ""),
+    ("playhead.stepBack", "Left", ""),
+    ("playhead.stepForward", "Right", ""),
+    ("playhead.stepBack5", "Shift+Left", ""),
+    ("playhead.stepForward5", "Shift+Right", ""),
+    ("playhead.prevEdit", "Up", ""),
+    ("playhead.nextEdit", "Down", ""),
+    ("playback.reverse", "J", ""),
+    ("playback.stop", "K", ""),
+    ("playback.forward", "L", ""),
+    ("file.import", "Cmd+I", ""),
+    ("mode.export", "Cmd+E", ""),
+];

@@ -1876,6 +1876,7 @@
 	Medium Room	중형 룸
 	Memory	메모리
 	Memory…	메모리…
+	Menu	메뉴
 	Merge Captions	자막 병합
 	Merge Clips	클립 병합
 	Merge Clips…	클립 병합…
@@ -2401,6 +2402,7 @@
 	Quality	품질
 	Quality (CRF)	품질(CRF)
 	Queue ({n})	대기열({n})
+	Quick Edit	간편 편집
 	Quick Export	빠른 내보내기
 	Quick Export: open a sequence first	빠른 내보내기: 먼저 시퀀스를 여세요
 	Quick Export: {path}	빠른 내보내기: {path}

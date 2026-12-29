@@ -146,7 +146,7 @@ pub fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui, _cx: &mut BodyCx<'_>) {
                 }
             }
             if show_menu_bar {
-                MenuBarUi::new(&app.menu_bar).show(ui);
+                MenuBarUi::new(&app.single_menu_bar).show(ui);
             }
         },
         |ui, _| {

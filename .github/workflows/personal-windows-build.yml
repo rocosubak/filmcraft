@@ -1,0 +1,61 @@
+name: Personal Windows build
+
+# Builds filmcraft.exe and filmcraft-cli.exe for Windows on GitHub's runners and keeps them as a
+# downloadable artifact. For a personal fork: it runs on pushes to the quick-edit branch and by hand.
+on:
+  push:
+    branches: [quick-edit]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: personal-windows-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 180
+    env:
+      # Faster than the shipping profile (thin LTO, one codegen unit); the app runs the same.
+      CARGO_PROFILE_RELEASE_LTO: "false"
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust toolchain
+        shell: bash
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustc --version
+
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: windows-release-${{ hashFiles('Cargo.lock') }}
+          restore-keys: windows-release-
+
+      - name: Build
+        shell: bash
+        run: cargo build --release --locked -p filmcraft -p filmcraft-cli
+
+      - name: Collect
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp target/release/filmcraft.exe target/release/filmcraft-cli.exe dist/
+          cp LICENSE-MIT LICENSE-APACHE NOTICE dist/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: filmcraft-quick-edit-windows
+          path: dist/
+          retention-days: 30

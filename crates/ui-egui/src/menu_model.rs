@@ -234,6 +234,13 @@ fn theme_menu(app: &FilmcraftApp, labels: &ThemeLabels) -> Node {
     Node::submenu(labels.theme.as_str(), rows).role(ItemRole::Appearance)
 }
 
+/// The in-window bar as one Menu button: each top-level menu becomes a submenu of it, in order, so the
+/// header keeps room for the title and the bar's commands, shortcuts and states stay the same.
+fn single_menu(bar: &MenuBar) -> MenuBar {
+    let children: Vec<Node> = bar.menus.iter().map(|menu| Node::submenu(menu.title.clone(), menu.children.clone())).collect();
+    MenuBar::new(vec![craft::menu::Menu::new(crate::i18n::t("Menu").to_string(), children).english("Menu")]).documents(bar.documents.clone())
+}
+
 /// Runs the keymap, command states and text-editing gate into the menu bar, syncs the held
 /// native menu on every OS (creating one on macOS when none is held) and invokes the clicked
 /// rows through `menus::invoke`.
@@ -259,6 +266,8 @@ pub(crate) fn sync(app: &mut FilmcraftApp, ctx: &egui::Context) {
     if *fresh != *app.menu_bar {
         let built = (*fresh).clone();
         app.menu_bar.edit(|current| *current = built);
+        let single = single_menu(&app.menu_bar);
+        app.single_menu_bar.edit(|current| *current = single);
     }
     let gate = Gate::default().text_editing(editing);
     let generation = menus::catalog_generation(app);
